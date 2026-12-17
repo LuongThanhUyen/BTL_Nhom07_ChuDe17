@@ -8,7 +8,7 @@
 ### 1. Thông tin chung
 * **Trường:** Đại học Sư phạm Hà Nội 2 – Viện Công nghệ Thông tin
 * **Học phần:** Lập trình hướng đối tượng (INF211)
-* **Giảng viên hướng dẫn:** ThS. Trần Tuấn Vinh
+* **Giảng viên hướng dẫn:** TS. Trần Tuấn Vinh
 * **Nhóm thực hiện:** Nhóm 07
 
 #### Danh sách thành viên & Phân công công việc
