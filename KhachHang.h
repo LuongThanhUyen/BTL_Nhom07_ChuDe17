@@ -1,3 +1,9 @@
+// ============================================================================
+// Tep: KhachHang.cpp
+// Phu trach: Dao Huong Ly - MSV: 247140210065
+// Nhiem vu: khai bao lop KhachHang
+// ============================================================================
+
 #include <string>
 #include <iostream>
 #ifndef KHACHHANG_H
