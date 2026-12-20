@@ -1,5 +1,7 @@
 #include "KhachHang.h"
 using namespace std;
+
+//Cai dat cac phuong thuc cua lop khach hang
 KhachHang::KhachHang(const string& ma, const string& ten, int t, int ruiRo)
   : maKH(ma), hoTen(ten), tuoi(t), mucRuiRoNghe(ruiRo) {}
 
