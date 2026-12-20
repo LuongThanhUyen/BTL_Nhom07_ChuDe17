@@ -3,6 +3,7 @@
 #ifndef KHACHHANG_H
 #define KHACHHANG_H
 
+//
 class KhachHang {
 private:
   std::string maKH;
