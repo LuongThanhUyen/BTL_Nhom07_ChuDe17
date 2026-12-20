@@ -1,0 +1,129 @@
+// Tep: InputHelper.h
+// Khai bao bo ham kiem tra nhap lieu an toan 
+// ============================================================================
+#ifndef INPUTHELPER_H
+#define INPUTHELPER_H
+
+#include <string>
+
+int nhapSoNguyen(const std::string& thongBao, int minVal, int maxVal);
+double nhapSoThuc(const std::string& thongBao, double minVal);
+std::string nhapChuoi(const std::string& thongBao);
+
+#endif
+
+// ============================================================================
+// Cai dat bo kiem tra nhap lieu an toan
+#include "InputHelper.h"
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+int nhapSoNguyen(const string& thongBao, int minVal, int maxVal) {
+    int giaTri;
+    while (true) {
+        cout << thongBao;
+        if (cin >> giaTri && giaTri >= minVal && giaTri <= maxVal) {
+            // Kiem tra xem phia sau so co ky tu rac nao khong (vd: "12abc")
+            if (cin.peek() == '\n' || cin.peek() == EOF) {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                return giaTri;
+            }
+        }
+        cout << "[Loi] Vui long nhap so nguyen hop le tu " << minVal << " den " << maxVal << "!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
+double nhapSoThuc(const string& thongBao, double minVal) {
+    double giaTri;
+    while (true) {
+        cout << thongBao;
+        if (cin >> giaTri && giaTri >= minVal) {
+            if (cin.peek() == '\n' || cin.peek() == EOF) {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                return giaTri;
+            }
+        }
+        cout << "[Loi] Vui long nhap so hop le (>= " << minVal << ")!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
+string nhapChuoi(const string& thongBao) {
+    string chuoi;
+    while (true) {
+        cout << thongBao;
+        getline(cin, chuoi);
+        // Cat khoang trang dau va cuoi chuoi
+        size_t first = chuoi.find_first_not_of(" \t\r\n");
+        if (first != string::npos) {
+            size_t last = chuoi.find_last_not_of(" \t\r\n");
+            return chuoi.substr(first, (last - first + 1));
+        }
+        cout << "[Loi] Du lieu khong duoc de trong!\n";
+    }
+}
+
+// ============================================================================
+//Xay dung luong menu dieu huong chuong trinh chinh
+// ============================================================================
+#include <iostream>
+#include "CongTyBaoHiem.h"
+#include "InputHelper.h"
+
+using namespace std;
+
+void hienThiMenu() {
+    cout << "\n======================================================\n"
+         << "      HE THONG QUAN LY CONG TY BAO HIEM (OOP)         \n"
+         << "======================================================\n"
+         << "  1. Lap hop dong bao hiem moi\n"
+         << "  2. Doi cong thuc tinh phi cho hop dong\n"
+         << "  3. Nop yeu cau boi thuong\n"
+         << "  4. Xet duyet cac yeu cau boi thuong\n"
+         << "  5. Tra cuu thong tin hop dong\n"
+         << "  6. Thong ke tong phi thu & tien chi boi thuong\n"
+         << "  0. Thoat chuong trinh\n"
+         << "======================================================\n";
+}
+
+int main() {
+    CongTyBaoHiem congTy;
+    int luaChon;
+
+    do {
+        hienThiMenu();
+        luaChon = nhapSoNguyen("Nhap lua chon cua ban (0-6): ", 0, 6);
+
+        switch (luaChon) {
+            case 1:
+                congTy.chucNangLapHopDong();
+                break;
+            case 2:
+                congTy.chucNangChonCongThucPhi();
+                break;
+            case 3:
+                congTy.chucNangNopYeuCauBoiThuong();
+                break;
+            case 4:
+                congTy.chucNangXetDuyet();
+                break;
+            case 5:
+                congTy.chucNangTraCuuHopDong();
+                break;
+            case 6:
+                congTy.chucNangThongKe();
+                break;
+            case 0:
+                cout << "\nCam on ban da su dung he thong. Tam biet!\n";
+                break;
+        }
+    } while (luaChon != 0);
+
+    return 0;
+}
+
