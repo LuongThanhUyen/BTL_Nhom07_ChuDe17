@@ -1,9 +1,14 @@
+// ============================================================================
+// Tep: KhachHang.cpp
+// Phu trach: Dao Huong Ly - MSV: 247140210065
+// Nhiem vu: cai dat cac lop hop dong con va HopDongFactory
+// ============================================================================
+
 #include "HopDong.h"
 #include <iomanip>
 #include <utility>
 unsing namespace std;
 
-//Cai dat cac phuong thuc cua lop co so HopDongBaoHiem
 HopDongBaoHiem::HopDongBaoHiem (string ma, KhachHang kh, double phi, int nam, shared_ptr<CongThucPhi> ct, bool hieuLuc)
   : maHD(move(ma)), khachHang(move(kh)),phiCoBan(phi), thoiHan(nam), conHieuLuc(hieuLuc), congThucPhi(move(ct)) {}
 
@@ -52,7 +57,6 @@ ostream& operator<<(ostream& os, const HopDongBaoHiem& hd) {
   return os;
 }
 
-//Cai dat cac lop hop dong con
 string BaoHiemNhanTho::getLoaiBaoHiem() const {
   return "Bao hiem nhan tho";
 }
@@ -106,7 +110,6 @@ void BaoHiemXeCoGioi::hienThi(ostream& os) const {
   os << "Bien so xe: " << bienSo << "\n";
 }
 
-//Cai dat thiet ke
 unique_ptr<HopDongBaoHiem> HopDongFactory::taoHopDong(
   int loai, const string& maHD, const KhachHang& kh, double phiCoBan, int thoiHan, 
   shared_ptr<CongThucPhi> ct, const string& bienSo) {
