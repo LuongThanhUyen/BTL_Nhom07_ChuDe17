@@ -1,5 +1,3 @@
-
-
 // ============================================================================
 // Tep: KhachHang.h
 // Phu trach: Dao Huong Ly - MSV: 257140210065
@@ -26,4 +24,3 @@ public:
 
     friend std::ostream& operator<<(std::ostream& os, const KhachHang& kh);
 };
-
