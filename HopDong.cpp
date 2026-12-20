@@ -1,5 +1,5 @@
 // ============================================================================
-// Tep: KhachHang.cpp
+// Tep: HopDong.cpp
 // Phu trach: Dao Huong Ly - MSV: 247140210065
 // Nhiem vu: cai dat cac lop hop dong con va HopDongFactory
 // ============================================================================
