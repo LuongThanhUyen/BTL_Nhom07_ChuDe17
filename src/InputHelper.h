@@ -1,5 +1,5 @@
-Khai bao cac ham kiem tra du lieu nhap an toan (tranh loi trep/lap vo han)
-// ============================================================================
+//Khai bao cac ham kiem tra du lieu nhap an toan (tranh loi trep/lap vo han)
+//============================================================================
 #pragma once
 #include <string>
 
