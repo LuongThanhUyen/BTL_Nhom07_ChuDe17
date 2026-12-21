@@ -1,4 +1,4 @@
-Xay dung menu lap lai va dieu huong chuc nang he thong
+//Xay dung menu lap lai va dieu huong chuc nang he thong
 // ============================================================================
 #include <iostream>
 #include "CongTyBaoHiem.h"
