@@ -5,7 +5,7 @@
 * **Nhóm thực hiện:** Nhóm 07
 
 > **Tuyên bố minh bạch & Cam kết học thuật của Nhóm 07:** 
-> Trong quá trình thực hiện bài tập lớn, Nhóm 07 đã sử dụng công cụ **Gemini** và **Tính năng AI của Google** để hỗ trợ sinh khung mã nguồn (skeleton code) ban đầu cho các lớp dựa trên thiết kế của nhóm, giải thích cú pháp C++17 và hỗ trợ rà soát cấu trúc báo cáo. 
+> Trong quá trình thực hiện bài tập lớn, Nhóm 07 đã sử dụng công cụ **Gemini** và **Tính năng AI của Google** để hỗ trợ sinh khung mã nguồn ban đầu cho các lớp dựa trên thiết kế của nhóm, giải thích cú pháp C++ và hỗ trợ rà soát cấu trúc báo cáo. 
 > Nhóm **không sử dụng thụ động** mà đã đọc hiểu toàn bộ mã nguồn, tự tay chỉnh sửa lại tên lớp/phương thức cho đúng yêu cầu đề bài, tự xử lý các lỗi biên dịch khi tích hợp các tệp `.h/.cpp`, tự xây dựng bộ dữ liệu giả định và trực tiếp kiểm thử toàn bộ 20 ca kiểm thử. Tất cả 05 thành viên đều nắm rõ luồng chạy và chịu trách nhiệm hoàn toàn về phần mã nguồn được phân công.
 
 ---
@@ -27,7 +27,7 @@
 ### Phiên 1: Sinh khung cây kế thừa và mẫu thiết kế Factory, Strategy
 * **Thành viên thực hiện:** Lương Thanh Uyên, Sỹ Bảo Châu, Đào Hương Ly
 * **Công cụ sử dụng:** Gemini
-* **Câu hỏi (Prompt):** *"Viết khung chương trình C++17 quản lý hợp đồng bảo hiểm gồm 4 loại (nhân thọ, sức khỏe, sức khỏe cao cấp, xe cơ giới) áp dụng Factory Pattern và 3 cách tính phí (theo tuổi, nghề nghiệp, thời hạn) áp dụng Strategy Pattern."*
+* **Câu hỏi (Prompt):** *"Viết khung chương trình C++ quản lý hợp đồng bảo hiểm gồm 4 loại (nhân thọ, sức khỏe, sức khỏe cao cấp, xe cơ giới) áp dụng Factory Pattern và 3 cách tính phí (theo tuổi, nghề nghiệp, thời hạn) áp dụng Strategy Pattern."*
 * **Phần đã dùng từ AI:** Cấu trúc tách tệp `.h/.cpp`, cách khai báo hàm ảo thuần túy (`= 0`), hàm hủy ảo (`virtual ~HopDongBaoHiem() = default`) và cách dùng con trỏ thông minh `unique_ptr`, `shared_ptr`.
 * **Phần nhóm tự chỉnh sửa / bác bỏ & lý do:** 
   * AI sinh mã gộp chung nhiều lớp vào một file và để các lớp hợp đồng kế thừa ngang hàng nhau. Nhóm đã tách riêng từng cặp tệp (`KhachHang`, `CongThucPhi`, `HopDong`) và sửa lại quan hệ kế thừa dọc theo đúng yêu cầu đề bài: `HopDongBaoHiem` $\rightarrow$ `BaoHiemNhanTho` $\rightarrow$ `BaoHiemSucKhoe` $\rightarrow$ `BaoHiemSucKhoeCaoCap`.
@@ -36,7 +36,7 @@
 ### Phiên 2: Xây dựng bộ kiểm tra dữ liệu đầu vào (`InputHelper`)
 * **Thành viên thực hiện:** Ngô Thu Hương
 * **Công cụ sử dụng:** Tính năng AI của Google
-* **Câu hỏi (Prompt):** *"Cách kiểm tra nhập số nguyên an toàn trong C++17 bằng getline và stoi, từ chối chuỗi rỗng và chuỗi lẫn chữ như 12abc"*
+* **Câu hỏi (Prompt):** *"Cách kiểm tra nhập số nguyên an toàn trong C++ bằng getline và stoi, từ chối chuỗi rỗng và chuỗi lẫn chữ như 12abc"*
 * **Phần đã dùng từ AI:** Kỹ thuật truyền biến vị trí `size_t pos` vào `std::stoi(line, &pos)` và kiểm tra điều kiện `pos != line.size()`.
 * **Phần nhóm tự chỉnh sửa / bác bỏ & lý do:** Đoạn mẫu tham khảo chỉ kiểm tra một lần và thoát nếu lỗi. Nhóm đã viết lại thành hàm hoàn chỉnh `nhapSoNguyen` và `nhapSoThuc` đặt trong vòng lặp `while (true)`, tự bổ sung thông báo lỗi tiếng Việt không dấu rõ ràng và ép người dùng nhập lại cho đến khi hợp lệ.
 
