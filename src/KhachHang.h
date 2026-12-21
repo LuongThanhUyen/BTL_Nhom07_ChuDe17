@@ -24,4 +24,4 @@ public:
     std::string getTenMucRuiRo() const;
 
     friend std::ostream& operator<<(std::ostream& os, const KhachHang& kh);
-}
+};
