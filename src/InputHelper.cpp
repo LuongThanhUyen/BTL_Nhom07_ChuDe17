@@ -1,4 +1,4 @@
-Cai dat kiem tra nhap so nguyen, so thuc, chuoi rong bang getline
+//Cai dat kiem tra nhap so nguyen, so thuc, chuoi rong bang getline
 // ============================================================================
 #include "InputHelper.h"
 #include <iostream>
