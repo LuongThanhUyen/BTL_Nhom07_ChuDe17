@@ -38,18 +38,19 @@ Chương trình áp dụng đầy đủ các tính chất của Lập trình hư
 
 ```text
 BTL_Nhom07_ChuDe17/
-├── src/                            
-│   ├── CongThucPhi.cpp
+├── include/                        # Thư mục chứa các tệp khai báo (.h)
 │   ├── CongThucPhi.h               # Giao diện & các lớp chiến lược tính phí (Strategy)
 │   ├── CongTyBaoHiem.h             # Khai báo lớp điều phối trung tâm
-│   ├── CongTyBaoHiem.cpp
 │   ├── HopDong.h                   # Lớp cơ sở trừu tượng, các lớp con & HopDongFactory
-│   ├── HopDong.cpp
 │   ├── InputHelper.h               # Khai báo các hàm kiểm tra dữ liệu đầu vào
-│   ├── InputHelper.cpp
 │   ├── KhachHang.h                 # Khai báo lớp quản lý thông tin khách hàng
+│   └── YeuCauBoiThuong.h           # Khai báo lớp hồ sơ & xét duyệt bồi thường
+├── src/                            # Thư mục chứa các tệp cài đặt (.cpp)
+│   ├── CongThucPhi.cpp
+│   ├── CongTyBaoHiem.cpp
+│   ├── HopDong.cpp
+│   ├── InputHelper.cpp
 │   ├── KhachHang.cpp
-│   ├── YeuCauBoiThuong.h           # Khai báo lớp hồ sơ & xét duyệt bồi thường
 │   ├── YeuCauBoiThuong.cpp
 │   └── main.cpp                    # Vòng lặp menu điều hướng chính
 ├── README.md                       # Giới thiệu và hướng dẫn biên dịch/chạy
